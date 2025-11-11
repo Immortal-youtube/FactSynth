@@ -7,8 +7,8 @@ def GraphScores(Scores,user):
     graphtops = []
     cur = mydb.cursor()
     print(type(user))
-    cur.execute(f"select ScoreData from quizplayers where Username="+'"' + user + '"')
-    print(f"select ScoreData from quizplayers where Username="+'"' + user + '"')
+    cur.execute("select ScoreData from quizplayers where Username=%s", (user,))
+    print(f"select ScoreData from quizplayers where Username={user}")
     lines = cur.fetchone()
     print(lines)
     for item in lines[0].split(sep='|'):
